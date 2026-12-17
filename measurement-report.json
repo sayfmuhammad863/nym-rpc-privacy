@@ -1,0 +1,134 @@
+{
+  "measuredAt": "2026-12-17T21:22:29.191Z",
+  "rpcUrl": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+  "rounds": 3,
+  "methods": [
+    "eth_chainId",
+    "eth_blockNumber"
+  ],
+  "note": "Read-only JSON-RPC only. No wallet, no signing, no transaction.",
+  "direct": {
+    "samples": [
+      306.345524,
+      66.80776800000001,
+      64.78610199999997,
+      64.46866499999999,
+      64.18977600000005,
+      70.12426900000003
+    ],
+    "results": [
+      {
+        "round": 0,
+        "method": "eth_chainId",
+        "ok": true,
+        "ms": 306,
+        "value": 97
+      },
+      {
+        "round": 0,
+        "method": "eth_blockNumber",
+        "ok": true,
+        "ms": 67,
+        "value": 149073170
+      },
+      {
+        "round": 1,
+        "method": "eth_chainId",
+        "ok": true,
+        "ms": 65,
+        "value": 97
+      },
+      {
+        "round": 1,
+        "method": "eth_blockNumber",
+        "ok": true,
+        "ms": 64,
+        "value": 149073170
+      },
+      {
+        "round": 2,
+        "method": "eth_chainId",
+        "ok": true,
+        "ms": 64,
+        "value": 97
+      },
+      {
+        "round": 2,
+        "method": "eth_blockNumber",
+        "ok": true,
+        "ms": 70,
+        "value": 149073170
+      }
+    ],
+    "summary": {
+      "count": 6,
+      "minMs": 64.2,
+      "medianMs": 65.8,
+      "maxMs": 306.3,
+      "meanMs": 106.1
+    }
+  },
+  "mixnet": {
+    "samples": [
+      11742.970861999998,
+      817.6047370000015,
+      972.3367110000036,
+      839.217349999999,
+      1118.2487770000007,
+      833.3564670000051
+    ],
+    "results": [
+      {
+        "round": 0,
+        "method": "eth_chainId",
+        "ok": true,
+        "ms": 11743,
+        "value": 97
+      },
+      {
+        "round": 0,
+        "method": "eth_blockNumber",
+        "ok": true,
+        "ms": 818,
+        "value": 149073249
+      },
+      {
+        "round": 1,
+        "method": "eth_chainId",
+        "ok": true,
+        "ms": 972,
+        "value": 97
+      },
+      {
+        "round": 1,
+        "method": "eth_blockNumber",
+        "ok": true,
+        "ms": 839,
+        "value": 149073253
+      },
+      {
+        "round": 2,
+        "method": "eth_chainId",
+        "ok": true,
+        "ms": 1118,
+        "value": 97
+      },
+      {
+        "round": 2,
+        "method": "eth_blockNumber",
+        "ok": true,
+        "ms": 833,
+        "value": 149073258
+      }
+    ],
+    "summary": {
+      "count": 6,
+      "minMs": 817.6,
+      "medianMs": 905.8,
+      "maxMs": 11743,
+      "meanMs": 2720.6
+    }
+  },
+  "mixnetSetupMs": 23290,
+  "overheadRatioMedian": 13.77
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NymRpcPrivacy — BNB Chain RPC through the Nym mixnet, measured</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f1115;color:#e8eaf0}main{max-width:880px;margin:0 auto;padding:32px 20px}h1{font-size:28px}.banner{background:#3a2f00;border:1px solid #a88600;padding:12px 16px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}.card{background:#171b23;border:1px solid #2a3040;border-radius:12px;padding:18px}.card.pending{border-style:dashed}.big{font-size:34px;font-weight:700}.big span{font-size:14px;font-weight:400;opacity:.7}code{background:#222836;padding:1px 6px;border-radius:5px}a{color:#8ab4ff}footer{opacity:.75;font-size:14px;margin-top:28px}</style></head>
+<body><main>
+<h1>NymRpcPrivacy</h1>
+<p>Routing BNB Chain RPC traffic through the <a href="https://nym.com/docs/developers/mix-fetch/get-started">Nym mixnet (mix-fetch)</a>, measured against a direct connection. Built for the Nym track of the BNB Chain Privacy Hackathon. Read-only JSON-RPC only: no wallet, no signing, no transaction, no funds.</p>
+<p class="banner">Real measured data below, generated from <code>measurement-report.json</code>. An unmeasured path is labelled as such — no numbers are invented.</p>
+<p>Measured at 2026-12-17T21:22:29.191Z · RPC <code>https://data-seed-prebsc-1-s1.bnbchain.org:8545</code> · 3 rounds/path · methods <code>eth_chainId</code> <code>eth_blockNumber</code></p>
+<div class="grid">
+<section class="card"><h2>Direct connection</h2><p class="big">65.8 ms <span>median</span></p><ul><li>Samples: 6</li><li>Min: 64.2 ms</li><li>Max: 306.3 ms</li><li>Mean: 106.1 ms</li></ul><p>The RPC endpoint sees the caller&#39;s IP address, request timing, and methods called.</p></section>
+<section class="card"><h2>Via Nym mixnet</h2><p class="big">905.8 ms <span>median</span></p><ul><li>Samples: 6</li><li>Min: 817.6 ms</li><li>Max: 11743 ms</li><li>Mean: 2720.6 ms</li></ul><p>The RPC endpoint sees the IPR exit gateway&#39;s IP instead of the caller&#39;s; TLS still terminates end-to-end at the RPC server.</p></section>
+</div>
+<p><strong>Median overhead ratio (mixnet / direct): 13.77×</strong></p>
+<h2>What the mixnet hides — and what it does not</h2>
+<p>It hides the link between the caller's IP address and their RPC queries. It does not hide query content from the RPC endpoint itself, request timing patterns, or anything revealed inside the payload. Latency overhead is the price of the mixing delays that make traffic analysis harder.</p>
+<h2>Reproduce</h2>
+<p><code>npm install &amp;&amp; npm test &amp;&amp; node measure.mjs 5 &amp;&amp; node report.mjs &amp;&amp; node demo.mjs</code></p>
+<footer>Testnet RPC (eth_chainId = 97), single machine, small sample — indicative, not a benchmark. Full methodology and per-call samples are in REPORT.md in the repository.</footer>
+</main></body></html>
